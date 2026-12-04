@@ -111,7 +111,7 @@ jobs:
 
     steps:
       - run: sudo mkdir -pv /Users/runner/hostedtoolcache
-      - run: sudo chown -R vagrant:vagrant /Users/runner
+      - run: sudo chown -R vagrant /Users/runner
 
       - uses: actions/checkout@v4
 
