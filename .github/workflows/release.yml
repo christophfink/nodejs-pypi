@@ -35,20 +35,9 @@ jobs:
           path: dist/*.tar.gz
 
   build_wheel:
-    name: Build wheel for ${{ matrix.platform }}
+    name: Build wheels
     needs: test
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        platform:
-          - win-x64
-          - darwin-x64
-          - darwin-arm64
-          - linux-x64
-          - linux-arm64
-          - linux-x64-musl
-          # - linux-arm64-musl  # not available for anything before v24.9.0
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -56,10 +45,20 @@ jobs:
           python-version: "3.15"
           cache: "pip"
       - run: python -m pip install build
-      - run: python -m build --wheel --config-setting target-platform="${{ matrix.platform }}"
+      - run: |
+          for TARGET_PLATFORM in \
+            win-x64 \
+            darwin-x64 \
+            darwin-arm64 \
+            linux-x64 \
+            linux-arm64 \
+            linux-x64-musl
+          do
+            python -m build --wheel --config-setting target-platform="${TARGET_PLATFORM}"
+          done
       - uses: actions/upload-artifact@v7
         with:
-          name: package-wheel-${{ matrix.platform }}
+          name: package-wheels
           path: dist/*.whl
 
   merge-into-stable:
