@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
           cache: "pip"
       - run: python -m pip install build
       - run: python -m build --sdist
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.15"
           cache: "pip"
       - run: python -m pip install build
       - run: python -m build --wheel --config-setting target-platform="${{ matrix.platform }}"
