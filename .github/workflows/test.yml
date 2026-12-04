@@ -40,9 +40,9 @@ jobs:
           - '3.11'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '${{matrix.python_version}}'
           cache: 'pip'
@@ -55,11 +55,11 @@ jobs:
 
       - run: python -m pytest
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         if: ${{ !cancelled() }}
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -81,7 +81,7 @@ jobs:
           - '3.11'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - run: apk add --no-cache bash git curl gpg libstdc++
 
@@ -91,7 +91,7 @@ jobs:
           python -m pip install .[tests]
           python -m pytest
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
@@ -110,12 +110,14 @@ jobs:
           - '3.11'
 
     steps:
-      - run: sudo mkdir -pv /Users/runner/hostedtoolcache
-      - run: sudo chown -R vagrant /Users/runner
+      # https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#macos
+      - run: |
+          sudo mkdir -pv /Users/runner/hostedtoolcache
+          sudo chown -R vagrant /Users/runner
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '${{matrix.python_version}}'
           cache: 'pip'
@@ -128,11 +130,11 @@ jobs:
 
       - run: python -m pytest
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         if: ${{ !cancelled() }}
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
