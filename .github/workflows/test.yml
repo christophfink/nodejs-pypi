@@ -110,7 +110,8 @@ jobs:
           - '3.11'
 
     steps:
-      - run: sudo ln -s /Users/runner /Users/vagrant
+      - run: sudo mkdir -pv /Users/runner/hostedtoolcache
+      - run: sudo chown -R vagrant:vagrant /Users/runner
 
       - uses: actions/checkout@v4
 
