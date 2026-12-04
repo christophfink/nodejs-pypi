@@ -31,7 +31,7 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          - macos-latest
+          #- macos-latest
         python_version:
           - '3.15'
           - '3.14'
@@ -95,9 +95,49 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
 
+  test-on-bitrise-runners:
+    name: Run tests (macos-latest, Python ${{ matrix.python_version }})
+    needs: lint
+    runs-on: bitrise-runner-nodejs-pypi macos runners
+    strategy:
+      fail-fast: false
+      matrix:
+        python_version:
+          - '3.15'
+          - '3.14'
+          - '3.13'
+          - '3.12'
+          - '3.11'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '${{matrix.python_version}}'
+          cache: 'pip'
+
+      - run: pip install build
+
+      - run: python -m build .
+
+      - run: python -m pip install --prefer-binary .[tests]
+
+      - run: python -m pytest
+
+      - uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+      - uses: codecov/codecov-action@v5
+        if: ${{ !cancelled() }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          report_type: test_results
+
   # combine dependencies on multiple test-matrices into one proxy-job
   test:
-    needs: [test-on-default-runners, test-on-alpine-runners]
+    needs: [test-on-default-runners, test-on-alpine-runners, test-on-bitrise-runners]
     runs-on: ubuntu-latest
     steps:
       - run: echo "All tests have passed successfully"
