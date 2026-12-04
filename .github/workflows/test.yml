@@ -110,6 +110,8 @@ jobs:
           - '3.11'
 
     steps:
+      - run: sudo ln -s /Users/runner /Users/vagrant
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
